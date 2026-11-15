@@ -32,6 +32,9 @@ in {
     pkgs.git
     pkgs.gh
 
+    # Cloud
+    pkgs.awscli2
+
     # Containers (engine runs in the OrbStack cask below)
     pkgs.docker
 
