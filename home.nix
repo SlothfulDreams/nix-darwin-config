@@ -138,7 +138,7 @@
     };
 
     shellAliases = {
-      nup = "sudo sh -c \"cd $HOME/.config/nix && nix flake update && darwin-rebuild switch --flake .#${host}\"";
+      nup = "nix flake update --flake $HOME/.config/nix && drs";
     };
 
     initContent = ''

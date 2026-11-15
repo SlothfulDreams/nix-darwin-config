@@ -156,6 +156,16 @@ in {
     remapCapsLockToEscape = true;
   };
 
+  # ---- Sudo --------------------------------------------------------------
+  # sudo >= 1.9.14 runs commands in a fresh pty (use_pty), and timestamps are
+  # per-tty, so brew's nested `sudo` during activation can't see the credential
+  # `drs` cached and prompts again. Keep the rebuild chain on the caller's tty:
+  # slothy -> darwin-rebuild (as root) -> `sudo --user=slothy brew bundle`.
+  security.sudo.extraConfig = ''
+    Defaults!/run/current-system/sw/bin/darwin-rebuild !use_pty
+    Defaults:root !use_pty
+  '';
+
   # ---- Shell -------------------------------------------------------------
   programs.zsh.enable = true;
 
