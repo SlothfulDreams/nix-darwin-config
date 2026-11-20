@@ -142,7 +142,7 @@ in {
       magnification = true;
       persistent-apps = [
         "/Applications/Helium.app"
-        "/Applications/Rex Beta.app"
+        "/Applications/Rex.app"
         "/Applications/Claude.app"
         "/Applications/ChatGPT.app"
       ];
