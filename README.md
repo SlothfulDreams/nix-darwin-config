@@ -30,7 +30,7 @@ Apple Silicon.
 | `work` | Work Mac | Desktop apps, OmniWM, SketchyBar, work git identity |
 
 - **Shared base** (`modules/darwin.nix`, every Mac): the CLI tools under
-  [Packages](#packages), OrbStack, Helium, 1Password, Obsidian, Raycast,
+  [Packages](#packages), OrbStack, Ardia, 1Password, Obsidian, Raycast,
   Slack, ChatGPT, OpenLogi, the Claude Code / Codex / Cursor / pi
   CLIs, SSH (Remote Login), macOS defaults and the Home Manager config.
 - **Personal tooling** (`modules/personal.nix`): Tailscale, and the Roblox
@@ -257,9 +257,9 @@ Per-host packages and apps are listed under [Hosts](#hosts).
 - `home.nix` is the source of truth for user-level shell/editor behavior.
 - Homebrew cleanup is set to `zap`, so removed casks are cleaned aggressively on
   activation.
-- 1Password is configured to allow Helium through
+- 1Password is configured to allow Ardia through
   `/etc/1password/custom_allowed_browsers`.
-- The Dock is intentionally short: Helium, Rex, Claude, and ChatGPT.
+- The Dock is intentionally short: Ardia, Rex, Claude, and ChatGPT.
 
 ## References
 

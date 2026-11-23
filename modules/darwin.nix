@@ -58,11 +58,13 @@ in {
   # ---- Homebrew ----------------------------------------------------------
   # Homebrew refuses to load third-party tap formulae/casks until trusted.
   nix-homebrew.trust.formulae = ["greptileai/tap/greptile"];
+  nix-homebrew.trust.casks = ["ardia-browser/tap/ardia"];
 
   homebrew = {
     enable = true;
     taps = [
       "greptileai/tap"
+      "ardia-browser/tap"
     ];
     brews = [
       "mole"
@@ -72,7 +74,7 @@ in {
     ];
     casks = [
       "orbstack"
-      "helium-browser"
+      "ardia-browser/tap/ardia"
       "1password"
       "obsidian"
       "raycast"
@@ -106,7 +108,7 @@ in {
 
   # ---- App Configuration -------------------------------------------------
   environment.etc."1password/custom_allowed_browsers".text = ''
-    net.imput.helium
+    com.ardia.browser
   '';
 
   system.primaryUser = username;
@@ -141,7 +143,7 @@ in {
       largesize = 128;
       magnification = true;
       persistent-apps = [
-        "/Applications/Helium.app"
+        "/Applications/Ardia.app"
         "/Applications/Rex.app"
         "/Applications/Claude.app"
         "/Applications/ChatGPT.app"

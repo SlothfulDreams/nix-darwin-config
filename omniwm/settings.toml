@@ -299,7 +299,7 @@ minHeight = 320.0
 minWidth = 660.0
 
 [[appRules]]
-bundleId = "net.imput.helium"
+bundleId = "com.ardia.browser"
 id = "6060CDCE-909F-41EB-AF6F-02C39C2BB9FB"
 layout = "tile"
 
