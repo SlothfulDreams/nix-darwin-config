@@ -14,6 +14,8 @@
     EDITOR = "nvim";
     VISUAL = "nvim";
     PI_FFF_MODE = "override";
+    # TLC for the pi statechart skill; skips its mise-based install.
+    TLA2TOOLS = "${pkgs.tlaplus}/share/java/tla2tools.jar";
   };
 
   home.file.".hushlogin".text = "";
