@@ -89,6 +89,16 @@
     rex.bind("shift+cmd+h", "session.previous")
     rex.bind("shift+cmd+j", "client.tab.next")
     rex.bind("shift+cmd+k", "client.tab.previous")
+
+    -- cmd+r enters resize mode; h/j/k/l resize, escape or enter leaves.
+    rex.mode("resize", { exclusive = true })
+    rex.bind("cmd+r", "client.mode.enter", { name = "resize" })
+    rex.bind("resize/h", "pane.resize", { direction = "left" })
+    rex.bind("resize/j", "pane.resize", { direction = "down" })
+    rex.bind("resize/k", "pane.resize", { direction = "up" })
+    rex.bind("resize/l", "pane.resize", { direction = "right" })
+    rex.bind("resize/escape", "client.mode.exit")
+    rex.bind("resize/enter", "client.mode.exit")
   '';
 
   home.activation.setCodexVimMode = lib.hm.dag.entryAfter ["writeBoundary"] ''
