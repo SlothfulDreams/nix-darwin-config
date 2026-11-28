@@ -70,6 +70,11 @@ in {
       "mole"
       "herdr"
       "pi-coding-agent"
+      {
+        name = "ollama";
+        start_service = true;
+        restart_service = "changed";
+      }
       "greptileai/tap/greptile"
     ];
     casks = [
