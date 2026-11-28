@@ -39,7 +39,8 @@ Apple Silicon.
   Chrome, Thaw, Spotify, Zed, Visual Studio Code, Claude, Wispr Flow.
 - **OmniWM** (`modules/omniwm.nix`): the tiling window manager on
   `slothbook` and `work`, started by a Home Manager launchd agent. Both use
-  the settings in `omniwm/settings.toml`.
+  the settings in `omniwm/settings.toml`. `wm off` stops it and SketchyBar
+  and shows the macOS menu bar; `wm on` undoes that.
 - **SketchyBar** (`modules/sketchybar.nix`, config in `sketchybar/`): the
   status bar on `slothbook` and `work`, fed OmniWM workspace changes by an
   `omniwmctl watch` agent.
@@ -151,6 +152,7 @@ From then on `drs` and `nup` target that host.
 +-- home.nix           # Home Manager user config (shared by every host)
 +-- omniwm/
 |   +-- settings.toml         # OmniWM settings (hotkeys, gaps, app rules, workspaces)
+|   +-- wm.sh                 # `wm on|off`: start/stop OmniWM + SketchyBar
 +-- sketchybar/
 |   +-- sketchybarrc   # bar layout (Catppuccin Mocha pills)
 |   +-- colors.sh      # palette
