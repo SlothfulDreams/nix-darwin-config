@@ -3,14 +3,19 @@
 // overlap. The native bar shows up as an on-screen "Window Server" window at
 // the top edge while it is visible or sliding (and is gone from the list
 // otherwise), so that is all we poll.
+//
+// The bar is parked above the screen via y_offset rather than `hidden=on`:
+// SketchyBar skips redrawing items while hidden and doesn't catch up after,
+// so e.g. the clock stayed frozen after leaving fullscreen.
 #include <ApplicationServices/ApplicationServices.h>
 #include <signal.h>
 #include <stdlib.h>
 #include <unistd.h>
 
 #define MENU_BAR_LAYER 24
-// Must match the bar height in sketchybarrc: the bar slides in from this far up.
-#define SLIDE_FROM "-40"
+// Must match the bar height in sketchybarrc: parks the bar just above the
+// screen, and it slides back in from there.
+#define OFFSCREEN "-40"
 
 static volatile sig_atomic_t stopping = 0;
 static void on_stop(int sig) { (void)sig; stopping = 1; }
@@ -51,12 +56,12 @@ int main(void) {
       polls_revealed++;
       // Re-assert once a second: a SketchyBar reload meanwhile would unhide it.
       if (!hidden || polls_revealed % 33 == 0) {
-        run("sketchybar --bar hidden=on >/dev/null 2>&1");
+        run("sketchybar --bar y_offset=" OFFSCREEN " >/dev/null 2>&1");
         hidden = true;
       }
     } else if (hidden && ++polls_gone >= 2) {
       // The native bar's slide-up has finished (it leaves the window list).
-      run("sketchybar --bar hidden=off y_offset=" SLIDE_FROM " --animate sin 10 --bar y_offset=0 >/dev/null 2>&1");
+      run("sketchybar --animate sin 10 --bar y_offset=0 >/dev/null 2>&1");
       hidden = false;
       polls_revealed = 0;
     }
