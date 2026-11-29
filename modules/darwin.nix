@@ -98,6 +98,10 @@ in {
       cleanup = "zap";
       upgrade = true;
       autoUpdate = true;
+      # Before its first sudo, brew runs `sudo --reset-timestamp`, wiping the
+      # credential `drs` cached, so casks prompt for the password again.
+      # Mark the check as already done, for activation only.
+      extraEnv.HOMEBREW_SUDO_CHECKED = "1";
     };
   };
 
