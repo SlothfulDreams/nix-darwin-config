@@ -1,5 +1,5 @@
-# Remote Management / Screen Sharing lockdown. Import it from any host that
-# runs Screen Sharing.
+# Remote Management / Screen Sharing lockdown, and Remote Apple Events off.
+# Import it from any host that runs Screen Sharing.
 #
 # On Dec 21, 2026, slouch had "All local users" plus legacy VNC enabled, and a
 # botnet brute-forced root over an internet-exposed port 5900. This limits
@@ -17,5 +17,13 @@
     $kickstart -configure -clientopts -setvnclegacy -vnclegacy no
     defaults write /Library/Preferences/com.apple.RemoteManagement allowInsecureDH -bool false
     rm -f /Library/Preferences/com.apple.VNCSettings.txt
+
+    # Remote Apple Events (port 3031) lets other computers control apps with
+    # just the account password. Nothing here uses it.
+    if [[ "$(systemsetup -getremoteappleevents | sed 's/Remote Apple Events: //')" == "On" ]]; then
+      echo >&2 "disabling remote apple events..."
+      launchctl bootout system/com.apple.AEServer
+      launchctl disable system/com.apple.AEServer
+    fi
   '';
 }
