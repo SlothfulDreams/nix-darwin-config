@@ -45,6 +45,17 @@ in {
     # Editors and terminals
     pkgs.neovim
 
+    # ipynb.nvim prerequisites
+    pkgs.imagemagick
+    pkgs.pkg-config
+    pkgs.tree-sitter
+
+    # Go tooling
+    pkgs.air
+    pkgs.go
+    pkgs.golangci-lint
+    pkgs.gopls
+
     # JavaScript tooling
     pkgs.bun
     pkgs.cocoapods
