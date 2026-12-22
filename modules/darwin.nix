@@ -122,8 +122,14 @@ in {
   ];
 
   # ---- Services ----------------------------------------------------------
-  services = {
-    openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    # Keys only, so nobody on the same network can guess the account password.
+    # Tailscale SSH doesn't go through sshd and is unaffected.
+    extraConfig = ''
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+    '';
   };
 
   # ---- App Configuration -------------------------------------------------
