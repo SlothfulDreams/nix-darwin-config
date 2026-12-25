@@ -26,6 +26,7 @@ in {
     pkgs.television
     pkgs.tree
     pkgs.uv
+    pkgs.pixi
     pkgs.zoxide
 
     # Version control

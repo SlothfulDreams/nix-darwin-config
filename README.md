@@ -234,7 +234,7 @@ System packages on every Mac:
 
 | Bucket | Packages |
 | --- | --- |
-| Shell | `bat`, `eza`, `fd`, `fastfetch`, `fzf`, `ripgrep`, `tldr`, `television`, `tree`, `uv`, `zoxide` |
+| Shell | `bat`, `eza`, `fd`, `fastfetch`, `fzf`, `ripgrep`, `tldr`, `television`, `tree`, `uv`, `pixi`, `zoxide` |
 | Git | `git`, `gh` |
 | Media | `ffmpeg`, `yt-dlp` |
 | Editors | `neovim` |
