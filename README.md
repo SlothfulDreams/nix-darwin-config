@@ -239,7 +239,7 @@ System packages on every Mac:
 | Media | `ffmpeg`, `yt-dlp` |
 | Editors | `neovim` |
 | JS/mobile | `bun`, `cocoapods`, `fnm`, `nodejs`, `pnpm`, `rustup`, `xcodegen` |
-| Homebrew CLIs | `herdr`, `mole`, `pi-coding-agent`, `greptile`, `claude-code@latest`, `codex`, `cursor-cli` |
+| Homebrew CLIs | `herdr`, `mole`, `pi-coding-agent`, `greptile`, `bloodshot`, `claude-code@latest`, `codex`, `cursor-cli` |
 
 Per-host packages and apps are listed under [Hosts](#hosts).
 
