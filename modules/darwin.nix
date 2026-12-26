@@ -69,12 +69,13 @@ in {
 
   # ---- Homebrew ----------------------------------------------------------
   # Homebrew refuses to load third-party tap formulae/casks until trusted.
-  nix-homebrew.trust.formulae = ["greptileai/tap/greptile"];
+  nix-homebrew.trust.formulae = ["anomalyco/tap/blood" "anomalyco/tap/bloodshot" "greptileai/tap/greptile"];
   nix-homebrew.trust.casks = ["ardia-browser/tap/ardia"];
 
   homebrew = {
     enable = true;
     taps = [
+      "anomalyco/tap"
       "greptileai/tap"
       "ardia-browser/tap"
     ];
@@ -87,6 +88,8 @@ in {
         start_service = true;
         restart_service = "changed";
       }
+      "anomalyco/tap/blood"
+      "anomalyco/tap/bloodshot"
       "greptileai/tap/greptile"
     ];
     casks = [
